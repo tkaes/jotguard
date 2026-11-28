@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
+using JotGuard.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +14,11 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         o.ExpireTimeSpan = TimeSpan.FromMinutes(30);            // expiration policy
     });
 builder.Services.AddAuthorization();
+
+/* --------------- DATA SERVICES --------------- */
+builder.Services.AddSingleton<DbConnectionFactory>();
+builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<NoteRepository>();
 
 var app = builder.Build();
 

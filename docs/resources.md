@@ -1,4 +1,27 @@
 # Project Resources
 
+## Concepts of Crypto
+- https://medium.com/@anshjadvani30/encryption-hashing-encoding-and-salting-the-four-pillars-of-data-security-demystified-233a5a511634
+- https://ammune.ai/blog/nonce-vs-salt-vs-iv-vs-hash-cryptography-authentication-pattern
+- https://crypto.stackexchange.com/questions/40534/what-is-the-use-of-key-iterations
+
+## Practical Crypto
+- Hashing Algorithms: https://dev.to/snappy_tools/md5-sha-1-sha-256-which-hash-algorithm-should-you-use-35l1
+- Password Hashing, Key Derivation: https://medium.com/@aannkkiittaa/how-password-hashing-works-pbkdf2-argon2-more-95cee0cd7c4a
+
+## HTML
+- Viewport Info (Web/Mobile): https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+
 ## Cookies and Web Security
 - Setting up Cookie Session Auth: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-11.0
+
+## SQL
+- Stored Procedures: https://www.w3schools.com/sql/sql_stored_procedures.asp
+- .NET SQL Connection: https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection?view=netframework-4.8.1, https://www.c-sharpcorner.com/article/high-velocity-connection-pooling-with-dapper-and-asp-net-core
+- SQL Server Connection Pooling: https://learn.microsoft.com/en-us/sql/connect/ado-net/sql-server-connection-pooling?view=sql-server-ver17
+- Executing Stored Procedures: https://stackoverflow.com/questions/1260952/how-to-execute-a-stored-procedure-within-c-sharp-program
+- SqlCommand in .NET: https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand?view=netframework-4.8.1
+- ExecuteScalarAsync: https://learn.microsoft.com/en-us/dotnet/api/system.data.common.dbcommand.executescalarasync?view=net-11.0
+
+## .NET
+- IEnumerable vs IReadOnlyList: https://dev.to/amodelandme/ienumerable-vs-ireadonlylist-in-net-when-should-you-use-each-4p5b
