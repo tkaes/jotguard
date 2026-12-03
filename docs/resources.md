@@ -14,6 +14,7 @@
 
 ## Cookies and Web Security
 - Setting up Cookie Session Auth: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-11.0
+- TLS Record Optimization: https://www.igvita.com/2013/10/24/optimizing-tls-record-size-and-buffering-latency/
 
 ## SQL
 - Stored Procedures: https://www.w3schools.com/sql/sql_stored_procedures.asp
@@ -25,3 +26,6 @@
 
 ## .NET
 - IEnumerable vs IReadOnlyList: https://dev.to/amodelandme/ienumerable-vs-ireadonlylist-in-net-when-should-you-use-each-4p5b
+- Claims-Based Security Intro: https://dotnetcodr.com/2013/02/11/introduction-to-claims-based-security-in-net4-5-with-c-part-1/
+- ClaimTypes: https://medium.com/abp-community/how-claim-type-works-in-asp-net-core-and-abp-framework-6655203a309e
+- Large Object Heap: https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/large-object-heap
