@@ -1,0 +1,103 @@
+# NOTES ENDPOINT TESTS
+# use VS Code extension: humao.rest-client
+
+@host = https://localhost:7034
+@keyA = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+@keyB = AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=
+@salt = AAAAAAAAAAAAAAAAAAAAAA==
+
+### 1. logout: expect 204
+POST {{host}}/api/auth/logout
+
+### 2. list notes while signed out: expect 401
+GET {{host}}/api/notes
+
+### 3. register and sign in user A: expect 200
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "notes_a", "authKey": "{{keyA}}", "kdfSalt": "{{salt}}" }
+
+### 4. add a note as A: expect 201 and an id
+# @name addA
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{
+  "ciphertext": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJw==",
+  "nonce": "AAECAwQFBgcICQoL"
+}
+
+### 5. list notes as A: expect one note, with the same id and ciphertext
+GET {{host}}/api/notes
+
+### 6. update the note: expect 204, new ciphertext, new nonce
+PUT {{host}}/api/notes/{{addA.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "ciphertext": "ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKT",
+  "nonce": "MjM0NTY3ODk6Ozw9"
+}
+
+### 7. log out user A, then register/sign in user B
+POST {{host}}/api/auth/logout
+
+###
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "notes_b", "authKey": "{{keyB}}", "kdfSalt": "{{salt}}" }
+
+### 8. list notes as user B: expect an empty list
+GET {{host}}/api/notes
+
+### 9. B tries to update A's note: expect 404
+PUT {{host}}/api/notes/{{addA.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "ciphertext": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJw==",
+  "nonce": "AAECAwQFBgcICQoL"
+}
+
+### 10. B tries to delete A's note: expect 404
+DELETE {{host}}/api/notes/{{addA.response.body.$.id}}
+
+### 11. log out B, log back in as A, and list: expect A's note
+POST {{host}}/api/auth/logout
+
+###
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "notes_a", "authKey": "{{keyA}}" }
+
+###
+GET {{host}}/api/notes
+
+### 12. validation, signed in as A: expect 400 for a,b,c,d
+# 12a. nonce is 8 bytes, not 12
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{ "ciphertext": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJw==", "nonce": "AAECAwQFBgc=", "formatVersion": 1 }
+
+###
+# 12b. not base64
+POST {{host}}/api/notes
+Content-Type: application/json
+
+{ "ciphertext": "this is not base64!", "nonce": "AAECAwQFBgcICQoL", "formatVersion": 1 }
+
+### 13. fake GUID in the URL: expect 404
+DELETE {{host}}/api/notes/not-a-guid
+
+### 14. delete A's note: expect 204
+DELETE {{host}}/api/notes/{{addA.response.body.$.id}}
+
+### 15. delete it again: expect 404
+DELETE {{host}}/api/notes/{{addA.response.body.$.id}}
+
+### 16. final list as A: expect an empty list
+GET {{host}}/api/notes

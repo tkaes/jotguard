@@ -1,0 +1,76 @@
+# AUTH ENDPOINT TESTS
+# use VS Code extension: humao.rest-client
+
+@host = https://localhost:7034
+
+### 1. register: expect 200 and a Set-Cookie header
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "test_user",
+  "authKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "kdfSalt": "AAAAAAAAAAAAAAAAAAAAAA=="
+}
+
+### 2. register the same username in different case: expect 409
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "TEST_USER",
+  "authKey": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+  "kdfSalt": "AAAAAAAAAAAAAAAAAAAAAA=="
+}
+
+### 3. salt for the real user: expect the salt from (1)
+GET {{host}}/api/auth/salt?username=test_user
+
+### 4. log out: expect 204
+POST {{host}}/api/auth/logout
+
+### 5. log in with the correct auth key: expect 200 and a new cookie
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "test_user",
+  "authKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+}
+
+### 6. wrong auth key: expect 401
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "test_user",
+  "authKey": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+}
+
+### 7. unknown user: expect 401
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "fake_user",
+  "authKey": "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+}
+
+### 8. malformed auth key: expect 400
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "test_user",
+  "authKey": "too-short"
+}
+
+### 9. invalid username: expect 400
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "a!",
+  "authKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "kdfSalt": "AAAAAAAAAAAAAAAAAAAAAA=="
+}

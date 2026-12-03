@@ -35,7 +35,7 @@ public class NoteRepository
         // create list
         var notes = new List<NoteRecord>();
         await using var reader = await cmd.ExecuteReaderAsync();
-        while (!await reader.ReadAsync())
+        while (await reader.ReadAsync())
         {
             // add notes as they are read
             notes.Add(new NoteRecord(

@@ -17,23 +17,34 @@ GO
 
 -- USER TABLE
 CREATE TABLE dbo.Users (
-    UserId INT PRIMARY KEY,
+    UserId INT IDENTITY(1,1) NOT NULL,
     Username VARCHAR(64) NOT NULL,
     KdfSalt VARBINARY(16) NOT NULL,         -- 16-bit rule
     AuthKeyHash VARBINARY(32) NOT NULL,     -- SHA-256 is 32 bytes
     AuthKeySalt VARBINARY(16) NOT NULL,     -- 16-bit rule
-    CreatedAtUtc DATETIME2(0) NOT NULL      -- DATETIME2 recommended
+    CreatedAtUtc DATETIME2(0) NOT NULL CONSTRAINT DF_Users_CreatedAtUtc DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT PK_Users PRIMARY KEY (UserId),
+    CONSTRAINT UQ_Users_Username UNIQUE (Username),
+    CONSTRAINT CK_Users_Username CHECK (LEN(Username) >= 3),
+    CONSTRAINT CK_Users_KdfSalt CHECK (DATALENGTH(KdfSalt) = 16),
+    CONSTRAINT CK_Users_AuthKeyHash CHECK (DATALENGTH(AuthKeyHash) = 32),
+    CONSTRAINT CK_Users_AuthKeySalt CHECK (DATALENGTH(AuthKeySalt) = 16)
 );
 GO
 
 -- NOTES TABLE
 CREATE TABLE dbo.Notes (
-    NoteId UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWSEQUENTIALID(),
+    NoteId UNIQUEIDENTIFIER NOT NULL CONSTRAINT DF_Notes_NoteId DEFAULT NEWSEQUENTIALID(),
     UserId INT NOT NULL,
     Ciphertext VARBINARY(MAX) NOT NULL,     -- store ciphertext in binary
     Nonce VARBINARY(12) NOT NULL,           -- 12-byte (AES-GCM)
-    CreatedAtUtc DATETIME2(0) NOT NULL,     -- DATETIME2 recommended
-    UpdatedAtUtc DATETIME2(0) NOT NULL
+    CreatedAtUtc DATETIME2(0) NOT NULL CONSTRAINT DF_Notes_CreatedAtUtc DEFAULT SYSUTCDATETIME(),
+    UpdatedAtUtc DATETIME2(0) NOT NULL CONSTRAINT DF_Notes_UpdatedAtUtc DEFAULT SYSUTCDATETIME(),
+
+    CONSTRAINT PK_Notes PRIMARY KEY (NoteId),
+    CONSTRAINT FK_Notes_Users FOREIGN KEY (UserId) REFERENCES dbo.Users (UserId) ON DELETE CASCADE,
+    CONSTRAINT CK_Notes_Nonce CHECK (DATALENGTH(Nonce) = 12)
 );
 GO
 
@@ -90,7 +101,7 @@ GO
 -- UPDATE NOTE
 -- RETURNS: RowsAffected (this will give 1 if note was updated, else 0)
 CREATE PROCEDURE dbo.usp_UpdateNote
-    @NoteId INT,
+    @NoteId UNIQUEIDENTIFIER,
     @UserId INT,
     @Ciphertext VARBINARY(MAX),
     @Nonce VARBINARY(12)
@@ -127,7 +138,7 @@ GO
 -- RETURNS: RowsAffected (this will give 1 if the note was deleted, else 0)
 CREATE PROCEDURE dbo.usp_DeleteNote
     @UserId INT,
-    @NoteId INT
+    @NoteId UNIQUEIDENTIFIER
 AS
 BEGIN
     SET NOCOUNT ON;     -- mute messages

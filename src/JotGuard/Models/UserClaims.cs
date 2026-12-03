@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 namespace JotGuard.Security;
 
 // build and read the identity stored in the auth cookie
-public class UserClaims
+public static class UserClaims
 {
     // CLAIMS PRINCIPAL handles building user identity (requires userId, username)
     // RETURNS: userIdentity of type ClaimsPrincipal
-    public ClaimsPrincipal CreateClaimsPrincipal(int userId, string username)
+    public static ClaimsPrincipal CreateClaimsPrincipal(int userId, string username)
     {
         // build userIdentity as ClaimsIdentity
         var userIdentity = new ClaimsIdentity(
@@ -25,7 +25,7 @@ public class UserClaims
 
     // READS SIGNED-IN USER'S ID
     // RETURNS: false if missing or not valid
-    public bool GetUserId(ClaimsPrincipal principal, out int userId)
+    public static bool GetUserId(ClaimsPrincipal principal, out int userId)
     {
         // must be nullable to return if missing/not valid
         string? value = principal.FindFirst(ClaimTypes.NameIdentifier)?.Value;

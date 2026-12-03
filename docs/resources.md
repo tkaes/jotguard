@@ -23,9 +23,16 @@
 - Executing Stored Procedures: https://stackoverflow.com/questions/1260952/how-to-execute-a-stored-procedure-within-c-sharp-program
 - SqlCommand in .NET: https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlcommand?view=netframework-4.8.1
 - ExecuteScalarAsync: https://learn.microsoft.com/en-us/dotnet/api/system.data.common.dbcommand.executescalarasync?view=net-11.0
+- SQL Naming Conventions: https://www.idc-online.com/technical_references/pdfs/information_technology/SQL_Server_Naming_Conventions_and_Standards.pdf
 
 ## .NET
 - IEnumerable vs IReadOnlyList: https://dev.to/amodelandme/ienumerable-vs-ireadonlylist-in-net-when-should-you-use-each-4p5b
 - Claims-Based Security Intro: https://dotnetcodr.com/2013/02/11/introduction-to-claims-based-security-in-net4-5-with-c-part-1/
 - ClaimTypes: https://medium.com/abp-community/how-claim-type-works-in-asp-net-core-and-abp-framework-6655203a309e
 - Large Object Heap: https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/large-object-heap
+- Controllers in .NET MVC: https://medium.com/@alexvc/mastering-controllers-in-net-apis-cf86619f0cd3
+- Cookie Authentication in .NET MVC: https://dev.to/kazinix/aspnet-core-quick-cookie-authentication-39eb
+- Password Hashing (PBKDF2) in .NET: https://anthonysimmon.com/evolutive-and-robust-password-hashing-using-pbkdf2-in-dotnet/
+
+## Misc
+- Base64 Details: https://fast.io/resources/base64-file-size-limit/
