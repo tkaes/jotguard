@@ -16,6 +16,13 @@
 - Setting up Cookie Session Auth: https://learn.microsoft.com/en-us/aspnet/core/security/authentication/cookie?view=aspnetcore-11.0
 - TLS Record Optimization: https://www.igvita.com/2013/10/24/optimizing-tls-record-size-and-buffering-latency/
 
+## JavaScript
+- Guide to SubtleCrypto: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto
+- SubtleCrypto Import Key: https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
+- Deriving 2 Keys From Password: https://security.stackexchange.com/questions/205353/deriving-2-keys-from-user-password-one-for-login-one-for-encryption
+- Base64 Encoding/Decoding: https://javascript.info/text-decoder
+- Shorthand for GetElementById: https://stackoverflow.com/questions/6398787/javascript-shorthand-for-getelementbyid
+
 ## SQL
 - Stored Procedures: https://www.w3schools.com/sql/sql_stored_procedures.asp
 - .NET SQL Connection: https://learn.microsoft.com/en-us/dotnet/api/system.data.sqlclient.sqlconnection?view=netframework-4.8.1, https://www.c-sharpcorner.com/article/high-velocity-connection-pooling-with-dapper-and-asp-net-core

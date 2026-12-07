@@ -98,7 +98,7 @@ public class AuthController : Controller
         // check user exists and verify auth key
         if(user is null || !AuthKeyHasher.Verify(authKey, user.AuthKey))
         {
-            return Error(StatusCodes.Status401Unauthorized, "Invalid username or password.");
+            return Error(StatusCodes.Status401Unauthorized, "Invalid credentials.");
         }
 
         await StartSessionAsync(user.UserId, user.Username);

@@ -1,0 +1,154 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* inherit page font */
+input, textarea, button {
+    font: inherit;
+}
+
+/* force hidden */
+[hidden] {
+    display: none !important;
+}
+
+.light-text {
+    color: #555555;
+}
+
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1.5rem;
+    height: 60px;
+    background-color: #222222;
+}
+
+.nav-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.nav-text {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+
+/* ---------- VIEWS ---------- */
+/* hide views by default */
+.view {
+    display: none;
+    padding: 2rem;
+}
+
+/* show only active view */
+.view.active {
+    display: block;
+}
+
+
+/* ---------- FORMS ---------- */
+.user-pass-form {
+    width: 100%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 8px;
+    /* padding leaves alignment the same */
+    box-sizing: border-box;
+}
+
+
+/* ---------- BUTTON ---------- */
+.tall-btn {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+/* ---------- ERRORS ---------- */
+.error-message {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #f87171;
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* hide error box when no text */
+.error-message:empty {
+    display: none;
+}
+
+
+/* ---------- NOTES ---------- */
+.notes-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 600px;
+    margin-bottom: 16px;
+}
+
+.note {
+    margin-bottom: 16px;
+}
+
+.note-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.note-status {
+    font-size: 14px;
+    color: #555555;
+}
+
+#notes-error {
+    max-width: 600px;
+    box-sizing: border-box;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+#notes-list {
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    max-width: 600px;
+}
