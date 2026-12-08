@@ -7,7 +7,6 @@ DROP PROCEDURE IF EXISTS dbo.usp_GetUserByUsername;
 DROP PROCEDURE IF EXISTS dbo.usp_AddNote;
 DROP PROCEDURE IF EXISTS dbo.usp_UpdateNote;
 DROP PROCEDURE IF EXISTS dbo.usp_ListNotes;
-DROP PROCEDURE IF EXISTS dbo.usp_GetNote;
 DROP PROCEDURE IF EXISTS dbo.usp_DeleteNote;
 GO
 
